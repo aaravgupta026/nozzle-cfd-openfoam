@@ -1,0 +1,29 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+application     foamRun;
+solver          fluid;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         0.005;
+deltaT          1e-7;
+
+writeControl    timeStep;
+writeInterval   200;
+purgeWrite      3;
+
+writeFormat     ascii;
+writePrecision  8;
+
+runTimeModifiable yes;
+
+functions
+{
+    #includeFunc residuals
+}
